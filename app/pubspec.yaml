@@ -43,7 +43,8 @@ dependencies:
   url_launcher: ^6.3.3
   package_info_plus: ^10.2.2
   desktop_drop: ^0.8.4
-  irondash_engine_context: ^0.5.5
+  irondash_engine_context:
+    path: third_party/irondash_engine_context
 dev_dependencies:
   flutter_test:
     sdk: flutter
