@@ -10,6 +10,7 @@ import '../src/rust/api/vault.dart';
 import '../src/rust/api/viewer.dart';
 import '../state/app_controller.dart';
 import 'card_flows.dart';
+import 'fido_flows.dart';
 import 'check_page.dart';
 import 'file_menu.dart';
 import 'package_browser_page.dart';
@@ -1149,6 +1150,11 @@ class _VaultPageState extends State<VaultPage> {
                           builder: (_) => CardsPage(session: _s),
                         ),
                       ),
+                      'fido' => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => FidoKeysPage(session: _s),
+                        ),
+                      ),
                       'package' => openPackageIntoVault(
                         context,
                         _s,
@@ -1197,6 +1203,10 @@ class _VaultPageState extends State<VaultPage> {
                         child: Text(
                           AppScope.read(context).biometrics.kind.name,
                         ),
+                      ),
+                      const PopupMenuItem(
+                        value: 'fido',
+                        child: Text('Security keys (FIDO2)'),
                       ),
                       const PopupMenuItem(
                         value: 'cards',

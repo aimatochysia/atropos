@@ -44,7 +44,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 47049632;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1034191280;
 
 // Section: executor
 
@@ -3166,6 +3166,37 @@ let api_pin_guard = api_pin_guard.unwrap();
                     })().await)
                 } })
 }
+fn wire__crate__api__vault__VaultSession_add_fido_key_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec,_,_,_>(flutter_rust_bridge::for_generated::TaskInfo{ debug_name: "VaultSession_add_fido_key", port: Some(port_), mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal }, move || {
+            let message = unsafe { flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_) };
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<VaultSession>>>::sse_decode(&mut deserializer);
+let api_pin = <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SecretInput>>>::sse_decode(&mut deserializer);
+let api_name = <String>::sse_decode(&mut deserializer);
+let api_via = <crate::api::fido::FidoVia>::sse_decode(&mut deserializer);
+let api_io = decode_DartFn_Inputs_list_prim_u_8_strict_Output_list_prim_u_8_strict_AnyhowException(<flutter_rust_bridge::DartOpaque>::sse_decode(&mut deserializer));deserializer.end(); move |context| async move {
+                    transform_result_sse::<_, crate::error::CoreError>((move || async move {
+                        let mut api_that_guard = None;
+let mut api_pin_guard = None;
+let decode_indices_ = flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(&api_that, 0, false), flutter_rust_bridge::for_generated::LockableOrderInfo::new(&api_pin, 1, false)]);
+        for i in decode_indices_ {
+            match i {
+                0 => api_that_guard = Some(api_that.lockable_decode_async_ref().await),
+1 => api_pin_guard = Some(api_pin.lockable_decode_async_ref().await),
+                _ => unreachable!(),
+            }
+        }
+        let api_that_guard = api_that_guard.unwrap();
+let api_pin_guard = api_pin_guard.unwrap();
+ let output_ok = crate::api::vault::VaultSession::add_fido_key(&*api_that_guard, &*api_pin_guard, api_name, api_via, api_io).await?;   std::result::Result::Ok(output_ok)
+                    })().await)
+                } })
+}
 fn wire__crate__api__vault__VaultSession_browse_package_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -3981,6 +4012,55 @@ fn wire__crate__api__vault__VaultSession_extract_package_impl(
                         api_dest_dir,
                         api_sink,
                     )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__vault__VaultSession_fido_keys_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "VaultSession_fido_keys",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<VaultSession>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::error::CoreError>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ =
+                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                &api_that, 0, false,
+                            ),
+                        ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok = crate::api::vault::VaultSession::fido_keys(&*api_that_guard)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -4828,6 +4908,57 @@ fn wire__crate__api__vault__VaultSession_remove_device_impl(
                         &*api_that_guard,
                         api_device_id,
                     )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__vault__VaultSession_remove_fido_key_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "VaultSession_remove_fido_key",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<VaultSession>,
+            >>::sse_decode(&mut deserializer);
+            let api_id = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::error::CoreError>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ =
+                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                &api_that, 0, false,
+                            ),
+                        ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok =
+                        crate::api::vault::VaultSession::remove_fido_key(&*api_that_guard, api_id)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -5971,6 +6102,109 @@ fn wire__crate__api__vault__extract_files_impl(
         },
     )
 }
+fn wire__crate__api__fido__fido_check_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec,_,_,_>(flutter_rust_bridge::for_generated::TaskInfo{ debug_name: "fido_check", port: Some(port_), mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal }, move || {
+            let message = unsafe { flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_) };
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_via = <crate::api::fido::FidoVia>::sse_decode(&mut deserializer);
+let api_io = decode_DartFn_Inputs_list_prim_u_8_strict_Output_list_prim_u_8_strict_AnyhowException(<flutter_rust_bridge::DartOpaque>::sse_decode(&mut deserializer));deserializer.end(); move |context| async move {
+                    transform_result_sse::<_, crate::error::CoreError>((move || async move {
+                         let output_ok = crate::api::fido::fido_check(api_via, api_io).await?;   std::result::Result::Ok(output_ok)
+                    })().await)
+                } })
+}
+fn wire__crate__api__fido__fido_devices_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "fido_devices",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>(crate::api::fido::fido_devices())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__fido__fido_set_pin_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec,_,_,_>(flutter_rust_bridge::for_generated::TaskInfo{ debug_name: "fido_set_pin", port: Some(port_), mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal }, move || {
+            let message = unsafe { flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_) };
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_via = <crate::api::fido::FidoVia>::sse_decode(&mut deserializer);
+let api_pin = <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SecretInput>>>::sse_decode(&mut deserializer);
+let api_io = decode_DartFn_Inputs_list_prim_u_8_strict_Output_list_prim_u_8_strict_AnyhowException(<flutter_rust_bridge::DartOpaque>::sse_decode(&mut deserializer));deserializer.end(); move |context| async move {
+                    transform_result_sse::<_, crate::error::CoreError>((move || async move {
+                        let mut api_pin_guard = None;
+let decode_indices_ = flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(&api_pin, 0, false)]);
+        for i in decode_indices_ {
+            match i {
+                0 => api_pin_guard = Some(api_pin.lockable_decode_async_ref().await),
+                _ => unreachable!(),
+            }
+        }
+        let api_pin_guard = api_pin_guard.unwrap();
+ let output_ok = crate::api::fido::fido_set_pin(api_via, &*api_pin_guard, api_io).await?;   std::result::Result::Ok(output_ok)
+                    })().await)
+                } })
+}
+fn wire__crate__api__fido__fido_system_dialog_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "fido_system_dialog",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Ok::<_, ()>(crate::api::fido::fido_system_dialog())?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
 fn wire__crate__api__settings__forget_all_packages_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -7041,6 +7275,34 @@ fn wire__crate__api__vault__unlock_with_device_impl(
         },
     )
 }
+fn wire__crate__api__fido__unlock_with_fido_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec,_,_,_>(flutter_rust_bridge::for_generated::TaskInfo{ debug_name: "unlock_with_fido", port: Some(port_), mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal }, move || {
+            let message = unsafe { flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_) };
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_path = <String>::sse_decode(&mut deserializer);
+let api_pin = <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SecretInput>>>::sse_decode(&mut deserializer);
+let api_device_id = <Option<String>>::sse_decode(&mut deserializer);
+let api_via = <crate::api::fido::FidoVia>::sse_decode(&mut deserializer);
+let api_io = decode_DartFn_Inputs_list_prim_u_8_strict_Output_list_prim_u_8_strict_AnyhowException(<flutter_rust_bridge::DartOpaque>::sse_decode(&mut deserializer));deserializer.end(); move |context| async move {
+                    transform_result_sse::<_, crate::error::CoreError>((move || async move {
+                        let mut api_pin_guard = None;
+let decode_indices_ = flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(&api_pin, 0, false)]);
+        for i in decode_indices_ {
+            match i {
+                0 => api_pin_guard = Some(api_pin.lockable_decode_async_ref().await),
+                _ => unreachable!(),
+            }
+        }
+        let api_pin_guard = api_pin_guard.unwrap();
+ let output_ok = crate::api::fido::unlock_with_fido(api_path, &*api_pin_guard, api_device_id, api_via, api_io).await?;   std::result::Result::Ok(output_ok)
+                    })().await)
+                } })
+}
 fn wire__crate__api__vault__unlock_with_password_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -7311,6 +7573,39 @@ fn wire__crate__api__card__vault_card_count_impl(
             move |context| {
                 transform_result_sse::<_, crate::error::CoreError>((move || {
                     let output_ok = crate::api::card::vault_card_count(api_path)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__fido__vault_fido_count_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "vault_fido_count",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_path = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::error::CoreError>((move || {
+                    let output_ok = crate::api::fido::vault_fido_count(api_path)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -7896,6 +8191,69 @@ impl SseDecode for f64 {
     }
 }
 
+impl SseDecode for crate::api::fido::FidoDevice {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_path = <String>::sse_decode(deserializer);
+        let mut var_name = <String>::sse_decode(deserializer);
+        return crate::api::fido::FidoDevice {
+            path: var_path,
+            name: var_name,
+        };
+    }
+}
+
+impl SseDecode for crate::api::fido::FidoKeyInfo {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_hasPin = <bool>::sse_decode(deserializer);
+        let mut var_pinRetries = <Option<u32>>::sse_decode(deserializer);
+        return crate::api::fido::FidoKeyInfo {
+            has_pin: var_hasPin,
+            pin_retries: var_pinRetries,
+        };
+    }
+}
+
+impl SseDecode for crate::api::fido::FidoSlotInfo {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_id = <String>::sse_decode(deserializer);
+        let mut var_label = <String>::sse_decode(deserializer);
+        let mut var_added = <i64>::sse_decode(deserializer);
+        return crate::api::fido::FidoSlotInfo {
+            id: var_id,
+            label: var_label,
+            added: var_added,
+        };
+    }
+}
+
+impl SseDecode for crate::api::fido::FidoVia {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut tag_ = <i32>::sse_decode(deserializer);
+        match tag_ {
+            0 => {
+                return crate::api::fido::FidoVia::Nfc;
+            }
+            1 => {
+                return crate::api::fido::FidoVia::UsbReports;
+            }
+            2 => {
+                let mut var_path = <String>::sse_decode(deserializer);
+                return crate::api::fido::FidoVia::Usb { path: var_path };
+            }
+            3 => {
+                return crate::api::fido::FidoVia::Windows;
+            }
+            _ => {
+                unimplemented!("");
+            }
+        }
+    }
+}
+
 impl SseDecode for crate::api::vault::FolderRef {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -8069,6 +8427,30 @@ impl SseDecode for Vec<crate::api::vault::EntryInfo> {
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
             ans_.push(<crate::api::vault::EntryInfo>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::fido::FidoDevice> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::fido::FidoDevice>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::fido::FidoSlotInfo> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::fido::FidoSlotInfo>::sse_decode(deserializer));
         }
         return ans_;
     }
@@ -8385,6 +8767,17 @@ impl SseDecode for Option<crate::api::vault::SortOrder> {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         if (<bool>::sse_decode(deserializer)) {
             return Some(<crate::api::vault::SortOrder>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<u32> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<u32>::sse_decode(deserializer));
         } else {
             return None;
         }
@@ -8972,188 +9365,208 @@ fn pde_ffi_dispatcher_primary_impl(
         62 => {
             wire__crate__api__vault__VaultSession_add_card_impl(port, ptr, rust_vec_len, data_len)
         }
-        63 => wire__crate__api__vault__VaultSession_browse_package_impl(
+        63 => wire__crate__api__vault__VaultSession_add_fido_key_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        64 => wire__crate__api__vault__VaultSession_cards_impl(port, ptr, rust_vec_len, data_len),
-        65 => wire__crate__api__vault__VaultSession_change_password_impl(
+        64 => wire__crate__api__vault__VaultSession_browse_package_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        66 => wire__crate__api__vault__VaultSession_check_impl(port, ptr, rust_vec_len, data_len),
-        67 => wire__crate__api__vault__VaultSession_convert_impl(port, ptr, rust_vec_len, data_len),
-        68 => wire__crate__api__vault__VaultSession_copy_to_impl(port, ptr, rust_vec_len, data_len),
-        69 => wire__crate__api__vault__VaultSession_create_file_impl(
+        65 => wire__crate__api__vault__VaultSession_cards_impl(port, ptr, rust_vec_len, data_len),
+        66 => wire__crate__api__vault__VaultSession_change_password_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        70 => wire__crate__api__vault__VaultSession_create_folder_impl(
+        67 => wire__crate__api__vault__VaultSession_check_impl(port, ptr, rust_vec_len, data_len),
+        68 => wire__crate__api__vault__VaultSession_convert_impl(port, ptr, rust_vec_len, data_len),
+        69 => wire__crate__api__vault__VaultSession_copy_to_impl(port, ptr, rust_vec_len, data_len),
+        70 => wire__crate__api__vault__VaultSession_create_file_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        73 => wire__crate__api__vault__VaultSession_delete_impl(port, ptr, rust_vec_len, data_len),
-        74 => wire__crate__api__vault__VaultSession_device_expires_impl(
+        71 => wire__crate__api__vault__VaultSession_create_folder_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        75 => wire__crate__api__vault__VaultSession_enroll_device_impl(
+        74 => wire__crate__api__vault__VaultSession_delete_impl(port, ptr, rust_vec_len, data_len),
+        75 => wire__crate__api__vault__VaultSession_device_expires_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        76 => wire__crate__api__vault__VaultSession_export_impl(port, ptr, rust_vec_len, data_len),
-        77 => wire__crate__api__vault__VaultSession_extract_package_impl(
+        76 => wire__crate__api__vault__VaultSession_enroll_device_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        78 => wire__crate__api__vault__VaultSession_folder_totals_impl(
+        77 => wire__crate__api__vault__VaultSession_export_impl(port, ptr, rust_vec_len, data_len),
+        78 => wire__crate__api__vault__VaultSession_extract_package_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        79 => wire__crate__api__vault__VaultSession_import_impl(port, ptr, rust_vec_len, data_len),
-        82 => wire__crate__api__vault__VaultSession_list_impl(port, ptr, rust_vec_len, data_len),
-        83 => wire__crate__api__vault__VaultSession_lock_impl(port, ptr, rust_vec_len, data_len),
-        84 => wire__crate__api__vault__VaultSession_move_to_impl(port, ptr, rust_vec_len, data_len),
-        86 => wire__crate__api__vault__VaultSession_new_recovery_phrase_impl(
+        79 => {
+            wire__crate__api__vault__VaultSession_fido_keys_impl(port, ptr, rust_vec_len, data_len)
+        }
+        80 => wire__crate__api__vault__VaultSession_folder_totals_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        87 => wire__crate__api__vault__VaultSession_open_package_impl(
+        81 => wire__crate__api__vault__VaultSession_import_impl(port, ptr, rust_vec_len, data_len),
+        84 => wire__crate__api__vault__VaultSession_list_impl(port, ptr, rust_vec_len, data_len),
+        85 => wire__crate__api__vault__VaultSession_lock_impl(port, ptr, rust_vec_len, data_len),
+        86 => wire__crate__api__vault__VaultSession_move_to_impl(port, ptr, rust_vec_len, data_len),
+        88 => wire__crate__api__vault__VaultSession_new_recovery_phrase_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        88 => wire__crate__api__vault__VaultSession_open_viewer_impl(
+        89 => wire__crate__api__vault__VaultSession_open_package_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        89 => wire__crate__api__vault__VaultSession_password_strength_impl(
+        90 => wire__crate__api__vault__VaultSession_open_viewer_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        91 => wire__crate__api__vault__VaultSession_rekey_impl(port, ptr, rust_vec_len, data_len),
-        92 => wire__crate__api__vault__VaultSession_remove_card_impl(
+        91 => wire__crate__api__vault__VaultSession_password_strength_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        93 => wire__crate__api__vault__VaultSession_remove_device_impl(
+        93 => wire__crate__api__vault__VaultSession_rekey_impl(port, ptr, rust_vec_len, data_len),
+        94 => wire__crate__api__vault__VaultSession_remove_card_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        94 => wire__crate__api__vault__VaultSession_rename_impl(port, ptr, rust_vec_len, data_len),
-        95 => wire__crate__api__vault__VaultSession_repair_impl(port, ptr, rust_vec_len, data_len),
-        96 => wire__crate__api__vault__VaultSession_save_edited_image_impl(
+        95 => wire__crate__api__vault__VaultSession_remove_device_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        97 => {
+        96 => wire__crate__api__vault__VaultSession_remove_fido_key_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        97 => wire__crate__api__vault__VaultSession_rename_impl(port, ptr, rust_vec_len, data_len),
+        98 => wire__crate__api__vault__VaultSession_repair_impl(port, ptr, rust_vec_len, data_len),
+        99 => wire__crate__api__vault__VaultSession_save_edited_image_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        100 => {
             wire__crate__api__vault__VaultSession_save_text_impl(port, ptr, rust_vec_len, data_len)
         }
-        98 => wire__crate__api__vault__VaultSession_seal_package_impl(
+        101 => wire__crate__api__vault__VaultSession_seal_package_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        99 => wire__crate__api__vault__VaultSession_search_impl(port, ptr, rust_vec_len, data_len),
-        100 => wire__crate__api__vault__VaultSession_set_open_as_impl(
+        102 => wire__crate__api__vault__VaultSession_search_impl(port, ptr, rust_vec_len, data_len),
+        103 => wire__crate__api__vault__VaultSession_set_open_as_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        101 => wire__crate__api__vault__VaultSession_set_password_strength_impl(
+        104 => wire__crate__api__vault__VaultSession_set_password_strength_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        102 => wire__crate__api__vault__VaultSession_totals_impl(port, ptr, rust_vec_len, data_len),
-        104 => {
+        105 => wire__crate__api__vault__VaultSession_totals_impl(port, ptr, rust_vec_len, data_len),
+        107 => {
             wire__crate__api__settings__app_settings_default_impl(port, ptr, rust_vec_len, data_len)
         }
-        105 => wire__crate__api__update__asset_name_for_impl(port, ptr, rust_vec_len, data_len),
-        106 => wire__crate__api__package__browse_package_impl(port, ptr, rust_vec_len, data_len),
-        107 => wire__crate__api__card__card_generate_key_impl(port, ptr, rust_vec_len, data_len),
-        108 => wire__crate__api__card__card_readers_impl(port, ptr, rust_vec_len, data_len),
-        109 => wire__crate__api__card__card_status_impl(port, ptr, rust_vec_len, data_len),
-        110 => wire__crate__api__update__check_for_update_impl(port, ptr, rust_vec_len, data_len),
-        113 => wire__crate__api__vault__create_vault_impl(port, ptr, rust_vec_len, data_len),
-        117 => wire__crate__api__settings__device_id_impl(port, ptr, rust_vec_len, data_len),
-        118 => wire__crate__api__update__download_update_impl(port, ptr, rust_vec_len, data_len),
-        119 => wire__crate__api__vault__extract_files_impl(port, ptr, rust_vec_len, data_len),
-        120 => {
+        108 => wire__crate__api__update__asset_name_for_impl(port, ptr, rust_vec_len, data_len),
+        109 => wire__crate__api__package__browse_package_impl(port, ptr, rust_vec_len, data_len),
+        110 => wire__crate__api__card__card_generate_key_impl(port, ptr, rust_vec_len, data_len),
+        111 => wire__crate__api__card__card_readers_impl(port, ptr, rust_vec_len, data_len),
+        112 => wire__crate__api__card__card_status_impl(port, ptr, rust_vec_len, data_len),
+        113 => wire__crate__api__update__check_for_update_impl(port, ptr, rust_vec_len, data_len),
+        116 => wire__crate__api__vault__create_vault_impl(port, ptr, rust_vec_len, data_len),
+        120 => wire__crate__api__settings__device_id_impl(port, ptr, rust_vec_len, data_len),
+        121 => wire__crate__api__update__download_update_impl(port, ptr, rust_vec_len, data_len),
+        122 => wire__crate__api__vault__extract_files_impl(port, ptr, rust_vec_len, data_len),
+        123 => wire__crate__api__fido__fido_check_impl(port, ptr, rust_vec_len, data_len),
+        124 => wire__crate__api__fido__fido_devices_impl(port, ptr, rust_vec_len, data_len),
+        125 => wire__crate__api__fido__fido_set_pin_impl(port, ptr, rust_vec_len, data_len),
+        127 => {
             wire__crate__api__settings__forget_all_packages_impl(port, ptr, rust_vec_len, data_len)
         }
-        121 => wire__crate__api__settings__forget_package_impl(port, ptr, rust_vec_len, data_len),
-        122 => wire__crate__api__settings__forget_vault_impl(port, ptr, rust_vec_len, data_len),
-        123 => wire__crate__api__hello__hello_enroll_impl(port, ptr, rust_vec_len, data_len),
-        125 => wire__crate__api__hello__hello_remove_impl(port, ptr, rust_vec_len, data_len),
-        126 => wire__crate__api__hello__hello_supported_impl(port, ptr, rust_vec_len, data_len),
-        127 => wire__crate__api__hello__hello_unlock_impl(port, ptr, rust_vec_len, data_len),
-        128 => wire__crate__api__app__init_app_impl(port, ptr, rust_vec_len, data_len),
-        129 => wire__crate__api__vault__inspect_package_impl(port, ptr, rust_vec_len, data_len),
-        130 => wire__crate__api__vault__inspect_vault_impl(port, ptr, rust_vec_len, data_len),
-        133 => wire__crate__api__settings__list_packages_impl(port, ptr, rust_vec_len, data_len),
-        134 => wire__crate__api__settings__list_vaults_impl(port, ptr, rust_vec_len, data_len),
-        135 => wire__crate__api__settings__load_settings_impl(port, ptr, rust_vec_len, data_len),
-        136 => wire__crate__api__card__open_card_reader_impl(port, ptr, rust_vec_len, data_len),
-        140 => wire__crate__api__settings__remember_package_impl(port, ptr, rust_vec_len, data_len),
-        141 => wire__crate__api__settings__remember_vault_impl(port, ptr, rust_vec_len, data_len),
-        142 => {
+        128 => wire__crate__api__settings__forget_package_impl(port, ptr, rust_vec_len, data_len),
+        129 => wire__crate__api__settings__forget_vault_impl(port, ptr, rust_vec_len, data_len),
+        130 => wire__crate__api__hello__hello_enroll_impl(port, ptr, rust_vec_len, data_len),
+        132 => wire__crate__api__hello__hello_remove_impl(port, ptr, rust_vec_len, data_len),
+        133 => wire__crate__api__hello__hello_supported_impl(port, ptr, rust_vec_len, data_len),
+        134 => wire__crate__api__hello__hello_unlock_impl(port, ptr, rust_vec_len, data_len),
+        135 => wire__crate__api__app__init_app_impl(port, ptr, rust_vec_len, data_len),
+        136 => wire__crate__api__vault__inspect_package_impl(port, ptr, rust_vec_len, data_len),
+        137 => wire__crate__api__vault__inspect_vault_impl(port, ptr, rust_vec_len, data_len),
+        140 => wire__crate__api__settings__list_packages_impl(port, ptr, rust_vec_len, data_len),
+        141 => wire__crate__api__settings__list_vaults_impl(port, ptr, rust_vec_len, data_len),
+        142 => wire__crate__api__settings__load_settings_impl(port, ptr, rust_vec_len, data_len),
+        143 => wire__crate__api__card__open_card_reader_impl(port, ptr, rust_vec_len, data_len),
+        147 => wire__crate__api__settings__remember_package_impl(port, ptr, rust_vec_len, data_len),
+        148 => wire__crate__api__settings__remember_vault_impl(port, ptr, rust_vec_len, data_len),
+        149 => {
             wire__crate__api__selftest__run_crypto_self_test_impl(port, ptr, rust_vec_len, data_len)
         }
-        143 => wire__crate__api__settings__save_settings_impl(port, ptr, rust_vec_len, data_len),
-        144 => wire__crate__api__vault__seal_files_impl(port, ptr, rust_vec_len, data_len),
-        145 => wire__crate__api__settings__set_vault_sort_impl(port, ptr, rust_vec_len, data_len),
-        146 => wire__crate__api__update__sha256_file_impl(port, ptr, rust_vec_len, data_len),
-        147 => wire__crate__api__vault__sort_by_default_impl(port, ptr, rust_vec_len, data_len),
-        148 => wire__crate__api__vault__sort_order_default_impl(port, ptr, rust_vec_len, data_len),
-        149 => wire__crate__api__card__unlock_with_card_impl(port, ptr, rust_vec_len, data_len),
-        150 => wire__crate__api__vault__unlock_with_device_impl(port, ptr, rust_vec_len, data_len),
-        151 => {
+        150 => wire__crate__api__settings__save_settings_impl(port, ptr, rust_vec_len, data_len),
+        151 => wire__crate__api__vault__seal_files_impl(port, ptr, rust_vec_len, data_len),
+        152 => wire__crate__api__settings__set_vault_sort_impl(port, ptr, rust_vec_len, data_len),
+        153 => wire__crate__api__update__sha256_file_impl(port, ptr, rust_vec_len, data_len),
+        154 => wire__crate__api__vault__sort_by_default_impl(port, ptr, rust_vec_len, data_len),
+        155 => wire__crate__api__vault__sort_order_default_impl(port, ptr, rust_vec_len, data_len),
+        156 => wire__crate__api__card__unlock_with_card_impl(port, ptr, rust_vec_len, data_len),
+        157 => wire__crate__api__vault__unlock_with_device_impl(port, ptr, rust_vec_len, data_len),
+        158 => wire__crate__api__fido__unlock_with_fido_impl(port, ptr, rust_vec_len, data_len),
+        159 => {
             wire__crate__api__vault__unlock_with_password_impl(port, ptr, rust_vec_len, data_len)
         }
-        152 => wire__crate__api__vault__unlock_with_recovery_phrase_impl(
+        160 => wire__crate__api__vault__unlock_with_recovery_phrase_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        153 => {
+        161 => {
             wire__crate__api__settings__update_check_default_impl(port, ptr, rust_vec_len, data_len)
         }
-        155 => wire__crate__api__vault__upgrade_package_impl(port, ptr, rust_vec_len, data_len),
-        156 => wire__crate__api__card__vault_card_count_impl(port, ptr, rust_vec_len, data_len),
+        163 => wire__crate__api__vault__upgrade_package_impl(port, ptr, rust_vec_len, data_len),
+        164 => wire__crate__api__card__vault_card_count_impl(port, ptr, rust_vec_len, data_len),
+        165 => wire__crate__api__fido__vault_fido_count_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -9232,25 +9645,26 @@ fn pde_ffi_dispatcher_sync_impl(
         61 => {
             wire__crate__api__secure_input__SecretInput_strength_impl(ptr, rust_vec_len, data_len)
         }
-        71 => wire__crate__api__vault__VaultSession_created_impl(ptr, rust_vec_len, data_len),
-        72 => wire__crate__api__vault__VaultSession_damaged_parts_impl(ptr, rust_vec_len, data_len),
-        80 => wire__crate__api__vault__VaultSession_is_locked_impl(ptr, rust_vec_len, data_len),
-        81 => wire__crate__api__vault__VaultSession_is_single_impl(ptr, rust_vec_len, data_len),
-        85 => wire__crate__api__vault__VaultSession_name_impl(ptr, rust_vec_len, data_len),
-        90 => wire__crate__api__vault__VaultSession_path_impl(ptr, rust_vec_len, data_len),
-        103 => wire__crate__api__vault__VaultSession_vault_id_impl(ptr, rust_vec_len, data_len),
-        111 => wire__crate__api__package__close_all_packages_impl(ptr, rust_vec_len, data_len),
-        112 => wire__crate__api__app__core_version_impl(ptr, rust_vec_len, data_len),
-        114 => wire__crate__api__app__crypto_backend_impl(ptr, rust_vec_len, data_len),
-        115 => wire__crate__api__update__current_platform_impl(ptr, rust_vec_len, data_len),
-        116 => wire__crate__api__viewer__describe_file_type_impl(ptr, rust_vec_len, data_len),
-        124 => wire__crate__api__hello__hello_has_impl(ptr, rust_vec_len, data_len),
-        131 => wire__crate__api__vault__is_old_package_impl(ptr, rust_vec_len, data_len),
-        132 => wire__crate__api__vault__is_vault_impl(ptr, rust_vec_len, data_len),
-        137 => wire__crate__api__viewer__parse_markdown_impl(ptr, rust_vec_len, data_len),
-        138 => wire__crate__api__viewer__preview_for_name_impl(ptr, rust_vec_len, data_len),
-        139 => wire__crate__api__vault__recovery_phrase_is_valid_impl(ptr, rust_vec_len, data_len),
-        154 => wire__crate__api__settings__update_check_due_impl(ptr, rust_vec_len, data_len),
+        72 => wire__crate__api__vault__VaultSession_created_impl(ptr, rust_vec_len, data_len),
+        73 => wire__crate__api__vault__VaultSession_damaged_parts_impl(ptr, rust_vec_len, data_len),
+        82 => wire__crate__api__vault__VaultSession_is_locked_impl(ptr, rust_vec_len, data_len),
+        83 => wire__crate__api__vault__VaultSession_is_single_impl(ptr, rust_vec_len, data_len),
+        87 => wire__crate__api__vault__VaultSession_name_impl(ptr, rust_vec_len, data_len),
+        92 => wire__crate__api__vault__VaultSession_path_impl(ptr, rust_vec_len, data_len),
+        106 => wire__crate__api__vault__VaultSession_vault_id_impl(ptr, rust_vec_len, data_len),
+        114 => wire__crate__api__package__close_all_packages_impl(ptr, rust_vec_len, data_len),
+        115 => wire__crate__api__app__core_version_impl(ptr, rust_vec_len, data_len),
+        117 => wire__crate__api__app__crypto_backend_impl(ptr, rust_vec_len, data_len),
+        118 => wire__crate__api__update__current_platform_impl(ptr, rust_vec_len, data_len),
+        119 => wire__crate__api__viewer__describe_file_type_impl(ptr, rust_vec_len, data_len),
+        126 => wire__crate__api__fido__fido_system_dialog_impl(ptr, rust_vec_len, data_len),
+        131 => wire__crate__api__hello__hello_has_impl(ptr, rust_vec_len, data_len),
+        138 => wire__crate__api__vault__is_old_package_impl(ptr, rust_vec_len, data_len),
+        139 => wire__crate__api__vault__is_vault_impl(ptr, rust_vec_len, data_len),
+        144 => wire__crate__api__viewer__parse_markdown_impl(ptr, rust_vec_len, data_len),
+        145 => wire__crate__api__viewer__preview_for_name_impl(ptr, rust_vec_len, data_len),
+        146 => wire__crate__api__vault__recovery_phrase_is_valid_impl(ptr, rust_vec_len, data_len),
+        162 => wire__crate__api__settings__update_check_due_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -9676,6 +10090,86 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::vault::EntryKind>
     for crate::api::vault::EntryKind
 {
     fn into_into_dart(self) -> crate::api::vault::EntryKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::fido::FidoDevice {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.path.into_into_dart().into_dart(),
+            self.name.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::fido::FidoDevice {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::fido::FidoDevice>
+    for crate::api::fido::FidoDevice
+{
+    fn into_into_dart(self) -> crate::api::fido::FidoDevice {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::fido::FidoKeyInfo {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.has_pin.into_into_dart().into_dart(),
+            self.pin_retries.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::fido::FidoKeyInfo {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::fido::FidoKeyInfo>
+    for crate::api::fido::FidoKeyInfo
+{
+    fn into_into_dart(self) -> crate::api::fido::FidoKeyInfo {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::fido::FidoSlotInfo {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.id.into_into_dart().into_dart(),
+            self.label.into_into_dart().into_dart(),
+            self.added.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::fido::FidoSlotInfo
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::fido::FidoSlotInfo>
+    for crate::api::fido::FidoSlotInfo
+{
+    fn into_into_dart(self) -> crate::api::fido::FidoSlotInfo {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::fido::FidoVia {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            crate::api::fido::FidoVia::Nfc => [0.into_dart()].into_dart(),
+            crate::api::fido::FidoVia::UsbReports => [1.into_dart()].into_dart(),
+            crate::api::fido::FidoVia::Usb { path } => {
+                [2.into_dart(), path.into_into_dart().into_dart()].into_dart()
+            }
+            crate::api::fido::FidoVia::Windows => [3.into_dart()].into_dart(),
+            _ => {
+                unimplemented!("");
+            }
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::fido::FidoVia {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::fido::FidoVia> for crate::api::fido::FidoVia {
+    fn into_into_dart(self) -> crate::api::fido::FidoVia {
         self
     }
 }
@@ -10839,6 +11333,55 @@ impl SseEncode for f64 {
     }
 }
 
+impl SseEncode for crate::api::fido::FidoDevice {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.path, serializer);
+        <String>::sse_encode(self.name, serializer);
+    }
+}
+
+impl SseEncode for crate::api::fido::FidoKeyInfo {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.has_pin, serializer);
+        <Option<u32>>::sse_encode(self.pin_retries, serializer);
+    }
+}
+
+impl SseEncode for crate::api::fido::FidoSlotInfo {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.id, serializer);
+        <String>::sse_encode(self.label, serializer);
+        <i64>::sse_encode(self.added, serializer);
+    }
+}
+
+impl SseEncode for crate::api::fido::FidoVia {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        match self {
+            crate::api::fido::FidoVia::Nfc => {
+                <i32>::sse_encode(0, serializer);
+            }
+            crate::api::fido::FidoVia::UsbReports => {
+                <i32>::sse_encode(1, serializer);
+            }
+            crate::api::fido::FidoVia::Usb { path } => {
+                <i32>::sse_encode(2, serializer);
+                <String>::sse_encode(path, serializer);
+            }
+            crate::api::fido::FidoVia::Windows => {
+                <i32>::sse_encode(3, serializer);
+            }
+            _ => {
+                unimplemented!("");
+            }
+        }
+    }
+}
+
 impl SseEncode for crate::api::vault::FolderRef {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -10990,6 +11533,26 @@ impl SseEncode for Vec<crate::api::vault::EntryInfo> {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <crate::api::vault::EntryInfo>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::fido::FidoDevice> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::fido::FidoDevice>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::fido::FidoSlotInfo> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::fido::FidoSlotInfo>::sse_encode(item, serializer);
         }
     }
 }
@@ -11254,6 +11817,16 @@ impl SseEncode for Option<crate::api::vault::SortOrder> {
         <bool>::sse_encode(self.is_some(), serializer);
         if let Some(value) = self {
             <crate::api::vault::SortOrder>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<u32> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <u32>::sse_encode(value, serializer);
         }
     }
 }

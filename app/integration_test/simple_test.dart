@@ -8,6 +8,7 @@ import 'package:atropos/core/biometrics.dart';
 import 'package:atropos/core/crypto_service.dart';
 import 'package:atropos/core/platform_files.dart';
 import 'package:atropos/src/rust/api/card.dart' as card;
+import 'package:atropos/src/rust/api/fido.dart' show vaultFidoCount;
 import 'package:atropos/src/rust/api/maintenance.dart';
 import 'package:atropos/src/rust/api/package.dart';
 import 'package:atropos/src/rust/api/secure_input.dart';
@@ -1239,5 +1240,40 @@ void main() {
     );
     await pumpUntil(tester, find.byKey(const Key('vault-add')));
     expect(controller.anyOpen, isTrue);
+  });
+
+  testWidgets('the security keys page lists none and offers to add one', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(900, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final created = await createVault(
+      parentDir: tmp.path,
+      name: 'Keys2',
+      password: SecretInput.fromText(text: 'violet harbor tundra 8'),
+      lfs: false,
+    );
+    final s = created.session;
+    final controller = AppController(
+      store: RustSettingsStore('${tmp.path}/config'),
+      files: TempFiles(tmp.path),
+    );
+    await controller.load();
+    await controller.opened(s);
+    await tester.pumpWidget(
+      AppScope(
+        controller: controller,
+        child: MaterialApp(home: VaultPage(session: s)),
+      ),
+    );
+    await pumpUntil(tester, find.byKey(const Key('vault-add')));
+    await tester.tap(find.byKey(const Key('vault-menu')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Security keys (FIDO2)'));
+    await pumpUntil(tester, find.text('No security keys yet'));
+    expect(find.byKey(const Key('add-fido')), findsOneWidget);
+    expect(await vaultFidoCount(path: s.path), 0);
+    await controller.lockAll();
   });
 }

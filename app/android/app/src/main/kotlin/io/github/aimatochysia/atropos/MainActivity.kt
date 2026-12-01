@@ -43,10 +43,12 @@ class MainActivity : FlutterFragmentActivity() {
 
     private var pendingPick: Result? = null
     private var nfcCards: NfcCards? = null
+    private var usbFido: UsbFido? = null
 
     override fun onPause() {
         // Reader mode only works in the foreground; a card in progress is lost.
         nfcCards?.cancel()
+        usbFido?.cancel()
         super.onPause()
     }
 
@@ -107,6 +109,10 @@ class MainActivity : FlutterFragmentActivity() {
                     nfc.handle(call, result)
                 }
             }
+        val fido = UsbFido(this)
+        usbFido = fido
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "atropos/usbfido")
+            .setMethodCallHandler { call, result -> fido.handle(call, result) }
         val biometric = BiometricVault(this)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "atropos/biometric")
             .setMethodCallHandler { call, result -> biometric.handle(call, result) }

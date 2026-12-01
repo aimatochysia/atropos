@@ -1,5 +1,6 @@
 pub mod app;
 pub mod card;
+pub mod fido;
 pub mod hello;
 pub mod maintenance;
 pub mod package;
