@@ -33,4 +33,5 @@ let class_loader = EngineContext::get_class_loader()?;
 ---
 Vendored by Atropos from pub.dev irondash_engine_context 0.5.5. The only
 change is cargokit/gradle/plugin.gradle, which uses ExecOperations instead of
-project.exec so it builds with Gradle 9.
+project.exec so it builds with Gradle 9, and android/build.gradle compiles
+against SDK 36 with the app's NDK, like rust_builder.

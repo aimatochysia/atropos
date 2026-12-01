@@ -26,7 +26,8 @@ android {
         namespace 'dev.irondash.engine_context'
     }
 
-    compileSdkVersion 31
+    compileSdkVersion 36
+    ndkVersion android.ndkVersion
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
@@ -34,7 +35,7 @@ android {
     }
 
     defaultConfig {
-        minSdkVersion 16
+        minSdkVersion 19
     }
 }
 
