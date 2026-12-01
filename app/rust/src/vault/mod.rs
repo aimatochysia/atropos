@@ -28,7 +28,8 @@ use zeroize::Zeroizing;
 
 use self::blob::BlobReader;
 use self::header::{
-    CardSlotJson, HeaderBody, HeaderFile, SlotKind, Unlock, VaultSecrets, DEVICE_TTL_SECS,
+    CardSlotJson, FidoSlotJson, HeaderBody, HeaderFile, SlotKind, Unlock, VaultSecrets,
+    DEVICE_TTL_SECS,
 };
 use self::manifest::{DataRef, Entry, Id, Kind, Manifest, Record};
 use crate::crypto::password::Argon2Cost;
@@ -404,6 +405,11 @@ impl Vault {
     }
 
     /// The card slots of a locked vault (read from its header).
+    pub fn fido_slots(path: &Path) -> CoreResult<Vec<FidoSlotJson>> {
+        let h = read_header(path)?;
+        Ok(h.body.slots.iter().filter_map(|s| s.fido.clone()).collect())
+    }
+
     pub fn card_slots(path: &Path) -> CoreResult<Vec<CardSlotJson>> {
         let h = read_header(path)?;
         Ok(h.body.slots.iter().filter_map(|s| s.card.clone()).collect())
@@ -660,6 +666,54 @@ impl Vault {
         let before = body.slots.len();
         body.slots
             .retain(|s| !(s.kind == SlotKind::Card && s.id == slot_id));
+        if body.slots.len() == before {
+            return Ok(());
+        }
+        self.save_header(body)
+    }
+
+    pub fn add_fido(&mut self, fido: FidoSlotJson, output: &[u8], label: &str) -> CoreResult<()> {
+        let mut body = self.header.body.clone();
+        body.slots.retain(|s| {
+            !(s.kind == SlotKind::Fido
+                && s.fido.as_ref().map(|f| &f.credential) == Some(&fido.credential))
+        });
+        body.add_slot(
+            &self.secrets,
+            &Unlock::Fido {
+                fido: &fido,
+                output,
+            },
+            Argon2Cost::DEFAULT,
+        )?;
+        let slot = body.slots.last_mut().ok_or(CoreError::Crypto)?;
+        slot.label = Some(label.chars().take(64).collect());
+        slot.renewed = Some(now());
+        self.save_header(body)
+    }
+
+    /// FIDO2 slots: (slot id, label, added at).
+    pub fn fido_keys(&self) -> Vec<(Vec<u8>, String, i64)> {
+        self.header
+            .body
+            .slots
+            .iter()
+            .filter(|s| s.kind == SlotKind::Fido)
+            .map(|s| {
+                (
+                    s.id.clone(),
+                    s.label.clone().unwrap_or_default(),
+                    s.renewed.unwrap_or(0),
+                )
+            })
+            .collect()
+    }
+
+    pub fn remove_fido(&mut self, slot_id: &[u8]) -> CoreResult<()> {
+        let mut body = self.header.body.clone();
+        let before = body.slots.len();
+        body.slots
+            .retain(|s| !(s.kind == SlotKind::Fido && s.id == slot_id));
         if body.slots.len() == before {
             return Ok(());
         }

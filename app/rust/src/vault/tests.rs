@@ -851,3 +851,71 @@ fn convert_rekey_and_upgrade() {
     let key3 = recovery::from_phrase(&phrase3).unwrap();
     Vault::unlock(&pkg, &Unlock::Recovery(&key3)).unwrap();
 }
+
+#[test]
+fn fido_slot_round_trip_with_simulated_key() {
+    use crate::card::sim::block_on;
+    use crate::fido::sim::SimKey;
+    use crate::fido::{prf_input, prf_salt, Client, RP_ID};
+    use crate::vault::header::FidoSlotJson;
+    let dir = tempfile::tempdir().unwrap();
+    for single in [false, true] {
+        let path = dir.path().join(if single { "f.atropos" } else { "f" });
+        let (mut v, _) = if single {
+            Vault::create_single(&path, PW, fast()).unwrap()
+        } else {
+            Vault::create(&path, PW, fast()).unwrap()
+        };
+        let prf = prf_input(v.vault_id());
+        let salt = prf_salt(&prf);
+        let mut key = SimKey::new(vec![1, 2], Some("2468"));
+        let (cred, out) = block_on(async {
+            let mut c = Client::new(&mut key).await.unwrap();
+            let cred = c.make_credential(b"2468", "Blue key").await.unwrap();
+            c.hmac_secret(b"2468", &[cred], &salt).await.unwrap()
+        });
+        let slot = FidoSlotJson {
+            rp: RP_ID.into(),
+            credential: cred.clone(),
+            prf: prf.to_vec(),
+        };
+        v.add_fido(slot.clone(), &out, "Blue key").unwrap();
+        assert_eq!(v.fido_keys().len(), 1);
+        drop(v);
+
+        assert_eq!(Vault::fido_slots(&path).unwrap(), vec![slot.clone()]);
+        let (_, again) = block_on(async {
+            let mut c = Client::new(&mut key).await.unwrap();
+            c.hmac_secret(b"2468", std::slice::from_ref(&cred), &salt)
+                .await
+                .unwrap()
+        });
+        let mut v = Vault::unlock(
+            &path,
+            &Unlock::Fido {
+                fido: &slot,
+                output: &again,
+            },
+        )
+        .unwrap();
+        // Another key's answer does not open it.
+        let mut other = SimKey::new(vec![2], Some("2468"));
+        let (_, wrong) = block_on(async {
+            let mut c = Client::new(&mut other).await.unwrap();
+            c.hmac_secret(b"2468", std::slice::from_ref(&cred), &salt)
+                .await
+                .unwrap()
+        });
+        assert!(Vault::unlock(
+            &path,
+            &Unlock::Fido {
+                fido: &slot,
+                output: &wrong
+            }
+        )
+        .is_err());
+        let id = v.fido_keys()[0].0.clone();
+        v.remove_fido(&id).unwrap();
+        assert!(v.fido_keys().is_empty());
+    }
+}

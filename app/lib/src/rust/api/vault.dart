@@ -6,6 +6,7 @@
 import '../error.dart';
 import '../frb_generated.dart';
 import 'card.dart';
+import 'fido.dart';
 import 'maintenance.dart';
 import 'package.dart';
 
@@ -160,6 +161,15 @@ abstract class VaultSession implements RustOpaqueInterface {
     required FutureOr<Uint8List> Function(Uint8List) transmit,
   });
 
+  /// Adds the key `via` reaches: makes a credential on it, asks it for its
+  /// answer and saves the slot. The key is touched twice.
+  Future<String> addFidoKey({
+    required SecretInput pin,
+    required String name,
+    required FidoVia via,
+    required FutureOr<Uint8List> Function(Uint8List) io,
+  });
+
   /// Opens a package locked to this vault for browsing.
   Future<PackageSession> browsePackage({required String path});
 
@@ -220,6 +230,8 @@ abstract class VaultSession implements RustOpaqueInterface {
     required String destDir,
   });
 
+  Future<List<FidoSlotInfo>> fidoKeys();
+
   /// Files, folders and bytes inside folder `id` (None = the whole vault).
   Future<OutcomeInfo> folderTotals({String? id});
 
@@ -273,6 +285,8 @@ abstract class VaultSession implements RustOpaqueInterface {
   Future<void> removeCard({required String id});
 
   Future<void> removeDevice({required String deviceId});
+
+  Future<void> removeFidoKey({required String id});
 
   Future<void> rename({required String id, required String name});
 

@@ -32,6 +32,19 @@ pub enum SlotKind {
     Device,
     /// ECDH with a smartcard's private key (OpenPGP or PIV), behind its PIN.
     Card,
+    /// A FIDO2 security key's hmac-secret answer, behind its PIN.
+    Fido,
+}
+
+/// The public half of a FIDO2 slot: which credential on which relying
+/// party, and the PRF input the key's answer is asked for.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Eq)]
+pub struct FidoSlotJson {
+    pub rp: String,
+    #[serde(with = "super::b64")]
+    pub credential: Vec<u8>,
+    #[serde(with = "super::b64")]
+    pub prf: Vec<u8>,
 }
 
 /// The public half of a card slot: the card's key and the ephemeral key the
@@ -113,6 +126,9 @@ pub struct Slot {
     /// Card slots: which card key opens it.
     #[serde(skip_serializing_if = "Option::is_none", default)]
     pub card: Option<CardSlotJson>,
+    /// FIDO2 slots: which credential opens it.
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub fido: Option<FidoSlotJson>,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug)]
@@ -201,6 +217,11 @@ pub enum Unlock<'a> {
         card: &'a CardSlotJson,
         shared: &'a [u8],
     },
+    /// `output` is the key's hmac-secret answer for `fido`.
+    Fido {
+        fido: &'a FidoSlotJson,
+        output: &'a [u8],
+    },
 }
 
 impl Unlock<'_> {
@@ -221,6 +242,7 @@ fn slot_aad(body: &HeaderBody, slot: &Slot) -> Vec<u8> {
         SlotKind::Recovery => 2,
         SlotKind::Device => 3,
         SlotKind::Card => 4,
+        SlotKind::Fido => 5,
     });
     aad.extend_from_slice(&pk_hash);
     if let Some(d) = &slot.device {
@@ -235,6 +257,13 @@ fn slot_aad(body: &HeaderBody, slot: &Slot) -> Vec<u8> {
         aad.push(0);
         aad.extend_from_slice(&c.public);
         aad.extend_from_slice(&c.ephemeral);
+    }
+    if let Some(f) = &slot.fido {
+        aad.extend_from_slice(b"fido");
+        aad.extend_from_slice(f.rp.as_bytes());
+        aad.push(0);
+        aad.extend_from_slice(&f.credential);
+        aad.extend_from_slice(&f.prf);
     }
     aad
 }
@@ -267,6 +296,16 @@ fn slot_key(slot: &Slot, how: &Unlock) -> CoreResult<Option<Zeroizing<[u8; 32]>>
                 salt,
                 shared,
                 &[b"atropos/slot/card/v1", &card.public, &card.ephemeral],
+            )?))
+        }
+        (SlotKind::Fido, Unlock::Fido { fido, output }) if slot.fido.as_ref() == Some(*fido) => {
+            if output.len() != 32 {
+                return Err(CoreError::DecryptFailed);
+            }
+            Ok(Some(derive_key(
+                salt,
+                output,
+                &[b"atropos/slot/fido2/v1", &fido.credential],
             )?))
         }
         _ => Ok(None),
@@ -305,6 +344,10 @@ impl HeaderBody {
             Unlock::Card { card, .. } => Some((*card).clone()),
             _ => None,
         };
+        let fido = match how {
+            Unlock::Fido { fido, .. } => Some((*fido).clone()),
+            _ => None,
+        };
         let (kind, salt, argon2, device) = match how {
             Unlock::Password(_) => (
                 SlotKind::Password,
@@ -325,6 +368,7 @@ impl HeaderBody {
                 Some(device.to_vec()),
             ),
             Unlock::Card { .. } => (SlotKind::Card, random_array::<32>()?.to_vec(), None, None),
+            Unlock::Fido { .. } => (SlotKind::Fido, random_array::<32>()?.to_vec(), None, None),
         };
         let mut slot = Slot {
             id: random_array::<8>()?.to_vec(),
@@ -338,6 +382,7 @@ impl HeaderBody {
             expires: None,
             renewed: None,
             card,
+            fido,
         };
         let key = slot_key(&slot, how)?.ok_or(CoreError::Crypto)?;
         let nonce = random_array::<12>()?;

@@ -5,6 +5,7 @@
 
 import 'api/app.dart';
 import 'api/card.dart';
+import 'api/fido.dart';
 import 'api/hello.dart';
 import 'api/maintenance.dart';
 import 'api/package.dart';
@@ -283,6 +284,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   CheckReportInfo dco_decode_box_autoadd_check_report_info(dynamic raw);
 
   @protected
+  FidoVia dco_decode_box_autoadd_fido_via(dynamic raw);
+
+  @protected
   PlatformInt64 dco_decode_box_autoadd_i_64(dynamic raw);
 
   @protected
@@ -302,6 +306,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   SortOrder dco_decode_box_autoadd_sort_order(dynamic raw);
+
+  @protected
+  int dco_decode_box_autoadd_u_32(dynamic raw);
 
   @protected
   int dco_decode_box_autoadd_u_8(dynamic raw);
@@ -338,6 +345,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   double dco_decode_f_64(dynamic raw);
+
+  @protected
+  FidoDevice dco_decode_fido_device(dynamic raw);
+
+  @protected
+  FidoKeyInfo dco_decode_fido_key_info(dynamic raw);
+
+  @protected
+  FidoSlotInfo dco_decode_fido_slot_info(dynamic raw);
+
+  @protected
+  FidoVia dco_decode_fido_via(dynamic raw);
 
   @protected
   FolderRef dco_decode_folder_ref(dynamic raw);
@@ -377,6 +396,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<EntryInfo> dco_decode_list_entry_info(dynamic raw);
+
+  @protected
+  List<FidoDevice> dco_decode_list_fido_device(dynamic raw);
+
+  @protected
+  List<FidoSlotInfo> dco_decode_list_fido_slot_info(dynamic raw);
 
   @protected
   List<FolderRef> dco_decode_list_folder_ref(dynamic raw);
@@ -461,6 +486,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   SortOrder? dco_decode_opt_box_autoadd_sort_order(dynamic raw);
+
+  @protected
+  int? dco_decode_opt_box_autoadd_u_32(dynamic raw);
 
   @protected
   int? dco_decode_opt_box_autoadd_u_8(dynamic raw);
@@ -774,6 +802,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  FidoVia sse_decode_box_autoadd_fido_via(SseDeserializer deserializer);
+
+  @protected
   PlatformInt64 sse_decode_box_autoadd_i_64(SseDeserializer deserializer);
 
   @protected
@@ -799,6 +830,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   SortOrder sse_decode_box_autoadd_sort_order(SseDeserializer deserializer);
+
+  @protected
+  int sse_decode_box_autoadd_u_32(SseDeserializer deserializer);
 
   @protected
   int sse_decode_box_autoadd_u_8(SseDeserializer deserializer);
@@ -835,6 +869,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   double sse_decode_f_64(SseDeserializer deserializer);
+
+  @protected
+  FidoDevice sse_decode_fido_device(SseDeserializer deserializer);
+
+  @protected
+  FidoKeyInfo sse_decode_fido_key_info(SseDeserializer deserializer);
+
+  @protected
+  FidoSlotInfo sse_decode_fido_slot_info(SseDeserializer deserializer);
+
+  @protected
+  FidoVia sse_decode_fido_via(SseDeserializer deserializer);
 
   @protected
   FolderRef sse_decode_folder_ref(SseDeserializer deserializer);
@@ -876,6 +922,14 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<EntryInfo> sse_decode_list_entry_info(SseDeserializer deserializer);
+
+  @protected
+  List<FidoDevice> sse_decode_list_fido_device(SseDeserializer deserializer);
+
+  @protected
+  List<FidoSlotInfo> sse_decode_list_fido_slot_info(
+    SseDeserializer deserializer,
+  );
 
   @protected
   List<FolderRef> sse_decode_list_folder_ref(SseDeserializer deserializer);
@@ -972,6 +1026,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   SortOrder? sse_decode_opt_box_autoadd_sort_order(
     SseDeserializer deserializer,
   );
+
+  @protected
+  int? sse_decode_opt_box_autoadd_u_32(SseDeserializer deserializer);
 
   @protected
   int? sse_decode_opt_box_autoadd_u_8(SseDeserializer deserializer);
@@ -1333,6 +1390,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_box_autoadd_fido_via(FidoVia self, SseSerializer serializer);
+
+  @protected
   void sse_encode_box_autoadd_i_64(
     PlatformInt64 self,
     SseSerializer serializer,
@@ -1373,6 +1433,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
     SortOrder self,
     SseSerializer serializer,
   );
+
+  @protected
+  void sse_encode_box_autoadd_u_32(int self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_u_8(int self, SseSerializer serializer);
@@ -1420,6 +1483,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_f_64(double self, SseSerializer serializer);
 
   @protected
+  void sse_encode_fido_device(FidoDevice self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_fido_key_info(FidoKeyInfo self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_fido_slot_info(FidoSlotInfo self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_fido_via(FidoVia self, SseSerializer serializer);
+
+  @protected
   void sse_encode_folder_ref(FolderRef self, SseSerializer serializer);
 
   @protected
@@ -1464,6 +1539,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_list_entry_info(
     List<EntryInfo> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_fido_device(
+    List<FidoDevice> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_fido_slot_info(
+    List<FidoSlotInfo> self,
     SseSerializer serializer,
   );
 
@@ -1597,6 +1684,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
     SortOrder? self,
     SseSerializer serializer,
   );
+
+  @protected
+  void sse_encode_opt_box_autoadd_u_32(int? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_box_autoadd_u_8(int? self, SseSerializer serializer);

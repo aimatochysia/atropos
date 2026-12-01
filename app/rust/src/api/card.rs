@@ -15,7 +15,7 @@ use crate::error::{CoreError, CoreResult};
 use crate::vault::header::{CardSlotJson, Unlock};
 use crate::vault::Vault;
 
-struct DartTransport<F>(F);
+pub(crate) struct DartTransport<F>(pub(crate) F);
 
 impl<F> Transport for DartTransport<F>
 where

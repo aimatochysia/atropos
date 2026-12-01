@@ -7,6 +7,7 @@ pub mod api;
 pub(crate) mod card;
 pub(crate) mod crypto;
 pub mod error;
+pub(crate) mod fido;
 mod hello;
 mod util;
 pub(crate) mod vault;

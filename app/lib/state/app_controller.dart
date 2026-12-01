@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../core/biometrics.dart';
 import '../core/cards.dart';
+import '../core/fido.dart';
 import '../core/platform_files.dart';
 import '../core/secure_clipboard.dart';
 import '../core/settings_ext.dart';
@@ -99,12 +100,14 @@ class AppController extends ChangeNotifier with WidgetsBindingObserver {
     this.files = const PlatformFiles(),
     this.biometrics = const PlatformBiometrics(),
     this.cards = const PlatformCardAccess(),
+    this.fido = const PlatformFidoAccess(),
   });
 
   final SettingsStore store;
   final PlatformFiles files;
   final Biometrics biometrics;
   final CardAccess cards;
+  final FidoAccess fido;
 
   /// Null until [load] or when it could not be made.
   String? deviceId;
