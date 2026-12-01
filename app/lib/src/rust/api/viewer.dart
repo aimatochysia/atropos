@@ -21,6 +21,11 @@ PreviewKind previewForName({required String name}) =>
 String describeFileType({required String name}) =>
     RustLib.instance.api.crateApiViewerDescribeFileType(name: name);
 
+/// Releases a texture made by [`FileViewer::show_picture`] and wipes its
+/// pixels.
+Future<void> releaseTexture({required PlatformInt64 textureId}) =>
+    RustLib.instance.api.crateApiViewerReleaseTexture(textureId: textureId);
+
 /// Lays out Markdown that is not secret, such as release notes.
 List<MdBlock> parseMarkdown({required String text}) =>
     RustLib.instance.api.crateApiViewerParseMarkdown(text: text);
@@ -98,6 +103,14 @@ abstract class FileViewer implements RustOpaqueInterface {
     required int index,
     required int maxWidth,
     required int maxHeight,
+  });
+
+  /// Draws `request` straight into a new texture of the Flutter engine
+  /// `engine_handle`; the pixels never reach Dart. Fails where textures
+  /// are not available (then use the `render_` calls).
+  Future<ShownPicture> showPicture({
+    required PlatformInt64 engineHandle,
+    required PictureRequest request,
   });
 
   Future<TextView> text();
@@ -321,6 +334,31 @@ class PdfMatch {
           snippet == other.snippet;
 }
 
+@freezed
+sealed class PictureRequest with _$PictureRequest {
+  const PictureRequest._();
+
+  const factory PictureRequest.image({
+    required int maxWidth,
+    required int maxHeight,
+  }) = PictureRequest_Image;
+  const factory PictureRequest.frame({
+    required int index,
+    required int maxWidth,
+    required int maxHeight,
+  }) = PictureRequest_Frame;
+  const factory PictureRequest.page({
+    required int index,
+    required int maxWidth,
+    required int maxHeight,
+  }) = PictureRequest_Page;
+  const factory PictureRequest.edited({
+    required List<ImageEdit> edits,
+    required int maxWidth,
+    required int maxHeight,
+  }) = PictureRequest_Edited;
+}
+
 class PictureSize {
   final double width;
   final double height;
@@ -364,6 +402,31 @@ class RenderedPicture {
           width == other.width &&
           height == other.height &&
           rgba == other.rgba;
+}
+
+/// A picture shown in a Flutter texture: its id and pixel size.
+class ShownPicture {
+  final PlatformInt64 textureId;
+  final int width;
+  final int height;
+
+  const ShownPicture({
+    required this.textureId,
+    required this.width,
+    required this.height,
+  });
+
+  @override
+  int get hashCode => textureId.hashCode ^ width.hashCode ^ height.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ShownPicture &&
+          runtimeType == other.runtimeType &&
+          textureId == other.textureId &&
+          width == other.width &&
+          height == other.height;
 }
 
 class TextView {

@@ -20,6 +20,7 @@ import 'package:atropos/ui/check_page.dart';
 import 'package:atropos/ui/package_browser_page.dart';
 import 'package:atropos/ui/selftest_page.dart';
 import 'package:atropos/ui/update_ui.dart';
+import 'package:atropos/ui/picture.dart';
 import 'package:atropos/ui/unlock_page.dart';
 import 'package:atropos/ui/vault_page.dart';
 import 'package:atropos/ui/viewer_page.dart';
@@ -433,9 +434,12 @@ void main() {
     expect(previewForName(name: 'dot.png'), PreviewKind.image);
     await show('dot.png');
     await pumpUntil(tester, find.byKey(const Key('viewer-image')));
+    // The picture went straight into a texture, not through Dart.
+    expect(find.byType(Texture), findsOneWidget);
+    expect(texturesWork, isTrue);
 
     await show('doc.pdf');
-    await pumpUntil(tester, find.byType(RawImage));
+    await pumpUntil(tester, find.byType(Texture));
     expect(find.byKey(const Key('viewer-pdf')), findsOneWidget);
 
     await show('notes.md');

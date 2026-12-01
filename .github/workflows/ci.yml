@@ -25,9 +25,9 @@ jobs:
         working-directory: app/rust
     steps:
       - uses: actions/checkout@v4
-      - name: Install PC/SC headers
+      - name: Install PC/SC and GTK headers
         timeout-minutes: 8
-        run: sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 update && sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 install -y libpcsclite-dev libasound2-dev
+        run: sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 update && sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 install -y libpcsclite-dev libasound2-dev libgtk-3-dev
       - run: rustup component add rustfmt clippy
       - uses: Swatinem/rust-cache@v2
         with:

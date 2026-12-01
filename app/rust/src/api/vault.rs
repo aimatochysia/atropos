@@ -569,6 +569,7 @@ impl VaultSession {
         }
         let mut g = self.inner.lock().unwrap_or_else(|e| e.into_inner());
         *g = None;
+        crate::view::texture::release_all();
     }
 
     /// Items directly inside `parent` (None = the top level), folders

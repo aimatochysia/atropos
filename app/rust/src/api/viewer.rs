@@ -75,6 +75,42 @@ impl From<view::Picture> for RenderedPicture {
     }
 }
 
+/// Which picture to draw, for [`FileViewer::show_picture`].
+pub enum PictureRequest {
+    Image {
+        max_width: u32,
+        max_height: u32,
+    },
+    Frame {
+        index: u32,
+        max_width: u32,
+        max_height: u32,
+    },
+    Page {
+        index: u32,
+        max_width: u32,
+        max_height: u32,
+    },
+    Edited {
+        edits: Vec<ImageEdit>,
+        max_width: u32,
+        max_height: u32,
+    },
+}
+
+/// A picture shown in a Flutter texture: its id and pixel size.
+pub struct ShownPicture {
+    pub texture_id: i64,
+    pub width: u32,
+    pub height: u32,
+}
+
+/// Releases a texture made by [`FileViewer::show_picture`] and wipes its
+/// pixels.
+pub fn release_texture(texture_id: i64) {
+    view::texture::release(texture_id);
+}
+
 pub struct PictureSize {
     pub width: f64,
     pub height: f64,
@@ -327,6 +363,51 @@ impl FileViewer {
                 height: d.height() as f64,
             }),
             _ => Err(wrong_kind()),
+        })
+    }
+
+    /// Draws `request` straight into a new texture of the Flutter engine
+    /// `engine_handle`; the pixels never reach Dart. Fails where textures
+    /// are not available (then use the `render_` calls).
+    pub fn show_picture(
+        &self,
+        engine_handle: i64,
+        request: PictureRequest,
+    ) -> CoreResult<ShownPicture> {
+        let p = match request {
+            PictureRequest::Image {
+                max_width,
+                max_height,
+            } => self.render_image(max_width, max_height)?,
+            PictureRequest::Frame {
+                index,
+                max_width,
+                max_height,
+            } => self.render_frame(index, max_width, max_height)?,
+            PictureRequest::Page {
+                index,
+                max_width,
+                max_height,
+            } => self.render_page(index, max_width, max_height)?,
+            PictureRequest::Edited {
+                edits,
+                max_width,
+                max_height,
+            } => self.render_edited(edits, max_width, max_height)?,
+        };
+        let (width, height) = (p.width, p.height);
+        let texture_id = view::texture::show(
+            engine_handle,
+            view::Picture {
+                width,
+                height,
+                rgba: p.rgba,
+            },
+        )?;
+        Ok(ShownPicture {
+            texture_id,
+            width,
+            height,
         })
     }
 
