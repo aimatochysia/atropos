@@ -18,6 +18,7 @@ pub mod markdown;
 mod pdftext;
 #[cfg(test)]
 mod tests;
+pub mod texture;
 
 /// Files larger than this are not opened in the viewer (export them instead).
 pub const MAX_VIEW_BYTES: u64 = 256 * 1024 * 1024;

@@ -1,11 +1,10 @@
 import 'dart:math' as math;
-import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
 import '../core/errors.dart';
 import '../src/rust/api/viewer.dart';
-import 'viewer_page.dart' show pictureToImage;
+import 'picture.dart';
 import 'widgets/feedback.dart';
 
 /// Rotates, flips, crops and resizes a picture. The picture never leaves
@@ -37,7 +36,7 @@ const _resizeChoices = [4096, 3000, 2048, 1600, 1280, 1024, 800, 640];
 
 class _ImageEditorPageState extends State<ImageEditorPage> {
   final List<ImageEdit> _ops = [];
-  ui.Image? _preview;
+  Pic? _preview;
   Size? _original;
   Object? _error;
   bool _animated = false;
@@ -106,12 +105,14 @@ class _ImageEditorPageState extends State<ImageEditorPage> {
     final dpr = MediaQuery.devicePixelRatioOf(context);
     final ticket = ++_ticket;
     try {
-      final p = await widget.viewer.renderEdited(
-        edits: List.of(_ops),
-        maxWidth: (box.width * dpr).ceil(),
-        maxHeight: (box.height * dpr).ceil(),
+      final img = await showPicture(
+        widget.viewer,
+        PictureRequest.edited(
+          edits: List.of(_ops),
+          maxWidth: (box.width * dpr).ceil(),
+          maxHeight: (box.height * dpr).ceil(),
+        ),
       );
-      final img = await pictureToImage(p);
       if (!mounted || ticket != _ticket) {
         img.dispose();
         return;
@@ -320,9 +321,8 @@ class _ImageEditorPageState extends State<ImageEditorPage> {
                             children: [
                               Positioned.fromRect(
                                 rect: shown,
-                                child: RawImage(
+                                child: img.build(
                                   key: const Key('picture-preview'),
-                                  image: img,
                                   fit: BoxFit.fill,
                                 ),
                               ),

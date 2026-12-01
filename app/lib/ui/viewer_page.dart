@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:math' as math;
-import 'dart:ui' as ui;
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -14,28 +13,8 @@ import '../src/rust/api/viewer.dart';
 import '../state/app_controller.dart';
 import 'file_menu.dart';
 import 'image_editor_page.dart';
+import 'picture.dart';
 import 'widgets/feedback.dart';
-
-/// Turns pixels Rust decoded into a GPU image, then zeroes the Dart copy.
-Future<ui.Image> pictureToImage(RenderedPicture p) async {
-  final buf = await ui.ImmutableBuffer.fromUint8List(p.rgba);
-  final desc = ui.ImageDescriptor.raw(
-    buf,
-    width: p.width,
-    height: p.height,
-    pixelFormat: ui.PixelFormat.rgba8888,
-  );
-  try {
-    final codec = await desc.instantiateCodec();
-    final frame = await codec.getNextFrame();
-    codec.dispose();
-    return frame.image;
-  } finally {
-    desc.dispose();
-    buf.dispose();
-    p.rgba.fillRange(0, p.rgba.length, 0);
-  }
-}
 
 IconData previewIcon(PreviewKind k) => switch (k) {
   PreviewKind.image => Icons.image_outlined,
@@ -868,7 +847,7 @@ class ImageView extends StatefulWidget {
 
 class _ImageViewState extends State<ImageView> {
   final _zoom = TransformationController();
-  ui.Image? _image;
+  Pic? _image;
   Object? _error;
   Size? _full;
   Size? _box;
@@ -877,7 +856,7 @@ class _ImageViewState extends State<ImageView> {
 
   /// Frame times of an animation (null for a still picture).
   List<int>? _delays;
-  final Map<int, ui.Image> _frames = {};
+  final Map<int, Pic> _frames = {};
   int _frame = 0;
   bool _playing = true;
   Timer? _tick;
@@ -938,11 +917,13 @@ class _ImageViewState extends State<ImageView> {
     final dpr = MediaQuery.devicePixelRatioOf(context);
     final ticket = ++_wanted;
     try {
-      final p = await widget.viewer.renderImage(
-        maxWidth: (box.width * dpr * factor).ceil(),
-        maxHeight: (box.height * dpr * factor).ceil(),
+      final img = await showPicture(
+        widget.viewer,
+        PictureRequest.image(
+          maxWidth: (box.width * dpr * factor).ceil(),
+          maxHeight: (box.height * dpr * factor).ceil(),
+        ),
       );
-      final img = await pictureToImage(p);
       if (!mounted || ticket != _wanted) {
         img.dispose();
         return;
@@ -975,16 +956,18 @@ class _ImageViewState extends State<ImageView> {
     await _show(0, box, ticket);
   }
 
-  Future<ui.Image?> _frameImage(int i, Size box, int ticket) async {
+  Future<Pic?> _frameImage(int i, Size box, int ticket) async {
     final have = _frames[i];
     if (have != null) return have;
     final dpr = MediaQuery.devicePixelRatioOf(context);
-    final p = await widget.viewer.renderFrame(
-      index: i,
-      maxWidth: (box.width * dpr).ceil(),
-      maxHeight: (box.height * dpr).ceil(),
+    final img = await showPicture(
+      widget.viewer,
+      PictureRequest.frame(
+        index: i,
+        maxWidth: (box.width * dpr).ceil(),
+        maxHeight: (box.height * dpr).ceil(),
+      ),
     );
-    final img = await pictureToImage(p);
     if (!mounted || ticket != _wanted) {
       img.dispose();
       return null;
@@ -1061,12 +1044,7 @@ class _ImageViewState extends State<ImageView> {
               child: SizedBox.expand(
                 child: RotatedBox(
                   quarterTurns: widget.quarterTurns,
-                  child: RawImage(
-                    key: const Key('viewer-image'),
-                    image: img,
-                    fit: BoxFit.contain,
-                    filterQuality: FilterQuality.medium,
-                  ),
+                  child: img.build(key: const Key('viewer-image')),
                 ),
               ),
             ),
@@ -1109,7 +1087,7 @@ class _PdfViewState extends State<PdfView> {
 
   List<PictureSize>? _pages;
   Object? _error;
-  final Map<int, ui.Image> _images = {};
+  final Map<int, Pic> _images = {};
   final Map<int, int> _imageWidth = {};
   final Set<int> _pending = {};
   final _scroll = ScrollController();
@@ -1259,12 +1237,10 @@ class _PdfViewState extends State<PdfView> {
     if (_pending.contains(index)) return;
     _pending.add(index);
     try {
-      final p = await widget.viewer.renderPage(
-        index: index,
-        maxWidth: width,
-        maxHeight: 8192,
+      final img = await showPicture(
+        widget.viewer,
+        PictureRequest.page(index: index, maxWidth: width, maxHeight: 8192),
       );
-      final img = await pictureToImage(p);
       if (!mounted) {
         img.dispose();
         return;
@@ -1346,9 +1322,7 @@ class _PdfViewState extends State<PdfView> {
                       ),
                     ],
                   ),
-                  child: img == null
-                      ? null
-                      : RawImage(image: img, fit: BoxFit.fill),
+                  child: img?.build(fit: BoxFit.fill),
                 ),
               ),
             );

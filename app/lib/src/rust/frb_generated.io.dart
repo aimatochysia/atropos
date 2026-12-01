@@ -293,6 +293,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   OutcomeInfo dco_decode_box_autoadd_outcome_info(dynamic raw);
 
   @protected
+  PictureRequest dco_decode_box_autoadd_picture_request(dynamic raw);
+
+  @protected
   PlatformInfo dco_decode_box_autoadd_platform_info(dynamic raw);
 
   @protected
@@ -512,6 +515,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PdfMatch dco_decode_pdf_match(dynamic raw);
 
   @protected
+  PictureRequest dco_decode_picture_request(dynamic raw);
+
+  @protected
   PictureSize dco_decode_picture_size(dynamic raw);
 
   @protected
@@ -540,6 +546,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   SelfTestStep dco_decode_self_test_step(dynamic raw);
+
+  @protected
+  ShownPicture dco_decode_shown_picture(dynamic raw);
 
   @protected
   SortBy dco_decode_sort_by(dynamic raw);
@@ -811,6 +820,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   OutcomeInfo sse_decode_box_autoadd_outcome_info(SseDeserializer deserializer);
 
   @protected
+  PictureRequest sse_decode_box_autoadd_picture_request(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   PlatformInfo sse_decode_box_autoadd_platform_info(
     SseDeserializer deserializer,
   );
@@ -1054,6 +1068,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PdfMatch sse_decode_pdf_match(SseDeserializer deserializer);
 
   @protected
+  PictureRequest sse_decode_picture_request(SseDeserializer deserializer);
+
+  @protected
   PictureSize sse_decode_picture_size(SseDeserializer deserializer);
 
   @protected
@@ -1082,6 +1099,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   SelfTestStep sse_decode_self_test_step(SseDeserializer deserializer);
+
+  @protected
+  ShownPicture sse_decode_shown_picture(SseDeserializer deserializer);
 
   @protected
   SortBy sse_decode_sort_by(SseDeserializer deserializer);
@@ -1405,6 +1425,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_box_autoadd_picture_request(
+    PictureRequest self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_box_autoadd_platform_info(
     PlatformInfo self,
     SseSerializer serializer,
@@ -1716,6 +1742,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_pdf_match(PdfMatch self, SseSerializer serializer);
 
   @protected
+  void sse_encode_picture_request(
+    PictureRequest self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_picture_size(PictureSize self, SseSerializer serializer);
 
   @protected
@@ -1750,6 +1782,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_self_test_step(SelfTestStep self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_shown_picture(ShownPicture self, SseSerializer serializer);
 
   @protected
   void sse_encode_sort_by(SortBy self, SseSerializer serializer);

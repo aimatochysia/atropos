@@ -466,4 +466,505 @@ as int,
 
 }
 
+/// @nodoc
+mixin _$PictureRequest {
+
+ int get maxWidth; int get maxHeight;
+/// Create a copy of PictureRequest
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$PictureRequestCopyWith<PictureRequest> get copyWith => _$PictureRequestCopyWithImpl<PictureRequest>(this as PictureRequest, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as PictureRequest;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PictureRequest&&(identical(other.maxWidth, _this.maxWidth) || other.maxWidth == _this.maxWidth)&&(identical(other.maxHeight, _this.maxHeight) || other.maxHeight == _this.maxHeight));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as PictureRequest;
+  return Object.hash(runtimeType,_this.maxWidth,_this.maxHeight);
+}
+
+@override
+String toString() {
+  final _this = this as PictureRequest;
+  return 'PictureRequest(maxWidth: ${_this.maxWidth}, maxHeight: ${_this.maxHeight})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $PictureRequestCopyWith<$Res>  {
+  factory $PictureRequestCopyWith(PictureRequest value, $Res Function(PictureRequest) _then) = _$PictureRequestCopyWithImpl;
+@useResult
+$Res call({
+ int maxWidth, int maxHeight
+});
+
+
+
+
+}
+/// @nodoc
+class _$PictureRequestCopyWithImpl<$Res>
+    implements $PictureRequestCopyWith<$Res> {
+  _$PictureRequestCopyWithImpl(this._self, this._then);
+
+  final PictureRequest _self;
+  final $Res Function(PictureRequest) _then;
+
+/// Create a copy of PictureRequest
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? maxWidth = null,Object? maxHeight = null,}) {
+  return _then(_self.copyWith(
+maxWidth: null == maxWidth ? _self.maxWidth : maxWidth // ignore: cast_nullable_to_non_nullable
+as int,maxHeight: null == maxHeight ? _self.maxHeight : maxHeight // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [PictureRequest].
+extension PictureRequestPatterns on PictureRequest {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( PictureRequest_Image value)?  image,TResult Function( PictureRequest_Frame value)?  frame,TResult Function( PictureRequest_Page value)?  page,TResult Function( PictureRequest_Edited value)?  edited,required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case PictureRequest_Image() when image != null:
+return image(_that);case PictureRequest_Frame() when frame != null:
+return frame(_that);case PictureRequest_Page() when page != null:
+return page(_that);case PictureRequest_Edited() when edited != null:
+return edited(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( PictureRequest_Image value)  image,required TResult Function( PictureRequest_Frame value)  frame,required TResult Function( PictureRequest_Page value)  page,required TResult Function( PictureRequest_Edited value)  edited,}){
+final _that = this;
+switch (_that) {
+case PictureRequest_Image():
+return image(_that);case PictureRequest_Frame():
+return frame(_that);case PictureRequest_Page():
+return page(_that);case PictureRequest_Edited():
+return edited(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( PictureRequest_Image value)?  image,TResult? Function( PictureRequest_Frame value)?  frame,TResult? Function( PictureRequest_Page value)?  page,TResult? Function( PictureRequest_Edited value)?  edited,}){
+final _that = this;
+switch (_that) {
+case PictureRequest_Image() when image != null:
+return image(_that);case PictureRequest_Frame() when frame != null:
+return frame(_that);case PictureRequest_Page() when page != null:
+return page(_that);case PictureRequest_Edited() when edited != null:
+return edited(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( int maxWidth,  int maxHeight)?  image,TResult Function( int index,  int maxWidth,  int maxHeight)?  frame,TResult Function( int index,  int maxWidth,  int maxHeight)?  page,TResult Function( List<ImageEdit> edits,  int maxWidth,  int maxHeight)?  edited,required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case PictureRequest_Image() when image != null:
+return image(_that.maxWidth,_that.maxHeight);case PictureRequest_Frame() when frame != null:
+return frame(_that.index,_that.maxWidth,_that.maxHeight);case PictureRequest_Page() when page != null:
+return page(_that.index,_that.maxWidth,_that.maxHeight);case PictureRequest_Edited() when edited != null:
+return edited(_that.edits,_that.maxWidth,_that.maxHeight);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( int maxWidth,  int maxHeight)  image,required TResult Function( int index,  int maxWidth,  int maxHeight)  frame,required TResult Function( int index,  int maxWidth,  int maxHeight)  page,required TResult Function( List<ImageEdit> edits,  int maxWidth,  int maxHeight)  edited,}) {final _that = this;
+switch (_that) {
+case PictureRequest_Image():
+return image(_that.maxWidth,_that.maxHeight);case PictureRequest_Frame():
+return frame(_that.index,_that.maxWidth,_that.maxHeight);case PictureRequest_Page():
+return page(_that.index,_that.maxWidth,_that.maxHeight);case PictureRequest_Edited():
+return edited(_that.edits,_that.maxWidth,_that.maxHeight);}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( int maxWidth,  int maxHeight)?  image,TResult? Function( int index,  int maxWidth,  int maxHeight)?  frame,TResult? Function( int index,  int maxWidth,  int maxHeight)?  page,TResult? Function( List<ImageEdit> edits,  int maxWidth,  int maxHeight)?  edited,}) {final _that = this;
+switch (_that) {
+case PictureRequest_Image() when image != null:
+return image(_that.maxWidth,_that.maxHeight);case PictureRequest_Frame() when frame != null:
+return frame(_that.index,_that.maxWidth,_that.maxHeight);case PictureRequest_Page() when page != null:
+return page(_that.index,_that.maxWidth,_that.maxHeight);case PictureRequest_Edited() when edited != null:
+return edited(_that.edits,_that.maxWidth,_that.maxHeight);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class PictureRequest_Image extends PictureRequest {
+  const PictureRequest_Image({required this.maxWidth, required this.maxHeight}): super._();
+  
+
+@override final  int maxWidth;
+@override final  int maxHeight;
+
+/// Create a copy of PictureRequest
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$PictureRequest_ImageCopyWith<PictureRequest_Image> get copyWith => _$PictureRequest_ImageCopyWithImpl<PictureRequest_Image>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is PictureRequest_Image&&(identical(other.maxWidth, maxWidth) || other.maxWidth == maxWidth)&&(identical(other.maxHeight, maxHeight) || other.maxHeight == maxHeight));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,maxWidth,maxHeight);
+}
+
+@override
+String toString() {
+    return 'PictureRequest.image(maxWidth: $maxWidth, maxHeight: $maxHeight)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $PictureRequest_ImageCopyWith<$Res> implements $PictureRequestCopyWith<$Res> {
+  factory $PictureRequest_ImageCopyWith(PictureRequest_Image value, $Res Function(PictureRequest_Image) _then) = _$PictureRequest_ImageCopyWithImpl;
+@override @useResult
+$Res call({
+ int maxWidth, int maxHeight
+});
+
+
+
+
+}
+/// @nodoc
+class _$PictureRequest_ImageCopyWithImpl<$Res>
+    implements $PictureRequest_ImageCopyWith<$Res> {
+  _$PictureRequest_ImageCopyWithImpl(this._self, this._then);
+
+  final PictureRequest_Image _self;
+  final $Res Function(PictureRequest_Image) _then;
+
+/// Create a copy of PictureRequest
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? maxWidth = null,Object? maxHeight = null,}) {
+  return _then(PictureRequest_Image(
+maxWidth: null == maxWidth ? _self.maxWidth : maxWidth // ignore: cast_nullable_to_non_nullable
+as int,maxHeight: null == maxHeight ? _self.maxHeight : maxHeight // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class PictureRequest_Frame extends PictureRequest {
+  const PictureRequest_Frame({required this.index, required this.maxWidth, required this.maxHeight}): super._();
+  
+
+ final  int index;
+@override final  int maxWidth;
+@override final  int maxHeight;
+
+/// Create a copy of PictureRequest
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$PictureRequest_FrameCopyWith<PictureRequest_Frame> get copyWith => _$PictureRequest_FrameCopyWithImpl<PictureRequest_Frame>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is PictureRequest_Frame&&(identical(other.index, index) || other.index == index)&&(identical(other.maxWidth, maxWidth) || other.maxWidth == maxWidth)&&(identical(other.maxHeight, maxHeight) || other.maxHeight == maxHeight));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,index,maxWidth,maxHeight);
+}
+
+@override
+String toString() {
+    return 'PictureRequest.frame(index: $index, maxWidth: $maxWidth, maxHeight: $maxHeight)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $PictureRequest_FrameCopyWith<$Res> implements $PictureRequestCopyWith<$Res> {
+  factory $PictureRequest_FrameCopyWith(PictureRequest_Frame value, $Res Function(PictureRequest_Frame) _then) = _$PictureRequest_FrameCopyWithImpl;
+@override @useResult
+$Res call({
+ int index, int maxWidth, int maxHeight
+});
+
+
+
+
+}
+/// @nodoc
+class _$PictureRequest_FrameCopyWithImpl<$Res>
+    implements $PictureRequest_FrameCopyWith<$Res> {
+  _$PictureRequest_FrameCopyWithImpl(this._self, this._then);
+
+  final PictureRequest_Frame _self;
+  final $Res Function(PictureRequest_Frame) _then;
+
+/// Create a copy of PictureRequest
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? index = null,Object? maxWidth = null,Object? maxHeight = null,}) {
+  return _then(PictureRequest_Frame(
+index: null == index ? _self.index : index // ignore: cast_nullable_to_non_nullable
+as int,maxWidth: null == maxWidth ? _self.maxWidth : maxWidth // ignore: cast_nullable_to_non_nullable
+as int,maxHeight: null == maxHeight ? _self.maxHeight : maxHeight // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class PictureRequest_Page extends PictureRequest {
+  const PictureRequest_Page({required this.index, required this.maxWidth, required this.maxHeight}): super._();
+  
+
+ final  int index;
+@override final  int maxWidth;
+@override final  int maxHeight;
+
+/// Create a copy of PictureRequest
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$PictureRequest_PageCopyWith<PictureRequest_Page> get copyWith => _$PictureRequest_PageCopyWithImpl<PictureRequest_Page>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is PictureRequest_Page&&(identical(other.index, index) || other.index == index)&&(identical(other.maxWidth, maxWidth) || other.maxWidth == maxWidth)&&(identical(other.maxHeight, maxHeight) || other.maxHeight == maxHeight));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,index,maxWidth,maxHeight);
+}
+
+@override
+String toString() {
+    return 'PictureRequest.page(index: $index, maxWidth: $maxWidth, maxHeight: $maxHeight)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $PictureRequest_PageCopyWith<$Res> implements $PictureRequestCopyWith<$Res> {
+  factory $PictureRequest_PageCopyWith(PictureRequest_Page value, $Res Function(PictureRequest_Page) _then) = _$PictureRequest_PageCopyWithImpl;
+@override @useResult
+$Res call({
+ int index, int maxWidth, int maxHeight
+});
+
+
+
+
+}
+/// @nodoc
+class _$PictureRequest_PageCopyWithImpl<$Res>
+    implements $PictureRequest_PageCopyWith<$Res> {
+  _$PictureRequest_PageCopyWithImpl(this._self, this._then);
+
+  final PictureRequest_Page _self;
+  final $Res Function(PictureRequest_Page) _then;
+
+/// Create a copy of PictureRequest
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? index = null,Object? maxWidth = null,Object? maxHeight = null,}) {
+  return _then(PictureRequest_Page(
+index: null == index ? _self.index : index // ignore: cast_nullable_to_non_nullable
+as int,maxWidth: null == maxWidth ? _self.maxWidth : maxWidth // ignore: cast_nullable_to_non_nullable
+as int,maxHeight: null == maxHeight ? _self.maxHeight : maxHeight // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class PictureRequest_Edited extends PictureRequest {
+  const PictureRequest_Edited({required  List<ImageEdit> edits, required this.maxWidth, required this.maxHeight}): _edits = edits,super._();
+  
+
+ final  List<ImageEdit> _edits;
+ List<ImageEdit> get edits {
+  if (_edits is EqualUnmodifiableListView) return _edits;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_edits);
+}
+
+@override final  int maxWidth;
+@override final  int maxHeight;
+
+/// Create a copy of PictureRequest
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$PictureRequest_EditedCopyWith<PictureRequest_Edited> get copyWith => _$PictureRequest_EditedCopyWithImpl<PictureRequest_Edited>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is PictureRequest_Edited&&const DeepCollectionEquality().equals(other.edits, _edits)&&(identical(other.maxWidth, maxWidth) || other.maxWidth == maxWidth)&&(identical(other.maxHeight, maxHeight) || other.maxHeight == maxHeight));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_edits),maxWidth,maxHeight);
+}
+
+@override
+String toString() {
+    return 'PictureRequest.edited(edits: $edits, maxWidth: $maxWidth, maxHeight: $maxHeight)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $PictureRequest_EditedCopyWith<$Res> implements $PictureRequestCopyWith<$Res> {
+  factory $PictureRequest_EditedCopyWith(PictureRequest_Edited value, $Res Function(PictureRequest_Edited) _then) = _$PictureRequest_EditedCopyWithImpl;
+@override @useResult
+$Res call({
+ List<ImageEdit> edits, int maxWidth, int maxHeight
+});
+
+
+
+
+}
+/// @nodoc
+class _$PictureRequest_EditedCopyWithImpl<$Res>
+    implements $PictureRequest_EditedCopyWith<$Res> {
+  _$PictureRequest_EditedCopyWithImpl(this._self, this._then);
+
+  final PictureRequest_Edited _self;
+  final $Res Function(PictureRequest_Edited) _then;
+
+/// Create a copy of PictureRequest
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? edits = null,Object? maxWidth = null,Object? maxHeight = null,}) {
+  return _then(PictureRequest_Edited(
+edits: null == edits ? _self._edits : edits // ignore: cast_nullable_to_non_nullable
+as List<ImageEdit>,maxWidth: null == maxWidth ? _self.maxWidth : maxWidth // ignore: cast_nullable_to_non_nullable
+as int,maxHeight: null == maxHeight ? _self.maxHeight : maxHeight // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
 // dart format on
