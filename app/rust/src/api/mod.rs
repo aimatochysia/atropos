@@ -1,5 +1,6 @@
 pub mod app;
 pub mod card;
+pub mod hello;
 pub mod maintenance;
 pub mod package;
 pub mod secure_input;

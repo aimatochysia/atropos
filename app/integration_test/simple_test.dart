@@ -19,6 +19,7 @@ import 'package:atropos/ui/check_page.dart';
 import 'package:atropos/ui/package_browser_page.dart';
 import 'package:atropos/ui/selftest_page.dart';
 import 'package:atropos/ui/update_ui.dart';
+import 'package:atropos/ui/unlock_page.dart';
 import 'package:atropos/ui/vault_page.dart';
 import 'package:atropos/ui/viewer_page.dart';
 import 'package:atropos/state/update_controller.dart';
@@ -43,7 +44,11 @@ class TempFiles extends PlatformFiles {
 /// Stands in for the Android Keystore: keeps secrets in memory and always
 /// "recognises" the fingerprint.
 class FakeBiometrics implements Biometrics {
+  FakeBiometrics({this.kind = BiometricKind.fingerprint});
   final Map<String, Uint8List> keys = {};
+
+  @override
+  final BiometricKind kind;
 
   @override
   Future<BiometricStatus> status() async => BiometricStatus.ready;
@@ -1180,5 +1185,59 @@ void main() {
     );
     expect(updates.available?.version, '9.0.0');
     await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('Windows Hello is offered and opens a single-file vault', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(900, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    const pw = 'violet harbor tundra 7';
+    final created = await createVault(
+      parentDir: tmp.path,
+      name: 'Hello',
+      password: SecretInput.fromText(text: pw),
+      lfs: false,
+    );
+    final s = created.session;
+    final bio = FakeBiometrics(kind: BiometricKind.windowsHello);
+    final controller = AppController(
+      store: RustSettingsStore('${tmp.path}/config'),
+      files: TempFiles(tmp.path),
+      biometrics: bio,
+    );
+    await controller.load();
+    await controller.opened(s);
+    await tester.pumpWidget(
+      AppScope(
+        controller: controller,
+        child: MaterialApp(home: VaultPage(session: s)),
+      ),
+    );
+    await pumpUntil(tester, find.byKey(const Key('vault-add')));
+
+    await tester.tap(find.byKey(const Key('vault-menu')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Windows Hello'));
+    await tester.pumpAndSettle();
+    expect(find.text('Turn on Windows Hello?'), findsOneWidget);
+    await tester.tap(find.text('Turn on'));
+    await pumpUntil(tester, find.text('Windows Hello is on.'));
+    expect(bio.keys.containsKey(s.vaultId), isTrue);
+    await controller.lockAll();
+    await tester.pumpAndSettle();
+
+    // The unlock screen asks Hello by itself and opens the vault.
+    await tester.pumpWidget(
+      AppScope(
+        controller: controller,
+        child: MaterialApp(
+          home: UnlockPage(path: '${tmp.path}/Hello.atropos', name: 'Hello'),
+        ),
+      ),
+    );
+    await pumpUntil(tester, find.byKey(const Key('vault-add')));
+    expect(controller.anyOpen, isTrue);
   });
 }

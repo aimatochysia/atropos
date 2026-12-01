@@ -1,7 +1,10 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import 'app.dart';
+import 'core/biometrics.dart';
 import 'core/crypto_service.dart';
 import 'core/platform_files.dart';
 import 'core/update_service.dart';
@@ -15,9 +18,13 @@ Future<void> main() async {
   await RustLib.init();
   final info = await PackageInfo.fromPlatform();
   const files = PlatformFiles();
+  final configDir = await files.configDir();
   final controller = AppController(
-    store: RustSettingsStore(await files.configDir()),
+    store: RustSettingsStore(configDir),
     files: files,
+    biometrics: Platform.isWindows
+        ? WindowsHello(configDir)
+        : const PlatformBiometrics(),
   );
   final updates = UpdateController(
     service: RustUpdateService(),

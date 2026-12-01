@@ -8,6 +8,7 @@
 
 import 'api/app.dart';
 import 'api/card.dart';
+import 'api/hello.dart';
 import 'api/maintenance.dart';
 import 'api/package.dart';
 import 'api/secure_input.dart';
@@ -342,6 +343,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   FolderRef dco_decode_folder_ref(dynamic raw);
+
+  @protected
+  HelloStatus dco_decode_hello_status(dynamic raw);
+
+  @protected
+  HelloUnlock dco_decode_hello_unlock(dynamic raw);
 
   @protected
   int dco_decode_i_32(dynamic raw);
@@ -833,6 +840,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   FolderRef sse_decode_folder_ref(SseDeserializer deserializer);
+
+  @protected
+  HelloStatus sse_decode_hello_status(SseDeserializer deserializer);
+
+  @protected
+  HelloUnlock sse_decode_hello_unlock(SseDeserializer deserializer);
 
   @protected
   int sse_decode_i_32(SseDeserializer deserializer);
@@ -1410,6 +1423,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_folder_ref(FolderRef self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_hello_status(HelloStatus self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_hello_unlock(HelloUnlock self, SseSerializer serializer);
 
   @protected
   void sse_encode_i_32(int self, SseSerializer serializer);

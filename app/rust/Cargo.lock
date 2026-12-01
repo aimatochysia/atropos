@@ -145,7 +145,7 @@ checksum = "c59bdb34bc650a32731b31bd8f0829cc15d24a708ee31559e0bb34f2bc320cba"
 
 [[package]]
 name = "atropos_core"
-version = "0.7.2"
+version = "0.8.0"
 dependencies = [
  "argon2",
  "aws-lc-rs",
@@ -172,6 +172,8 @@ dependencies = [
  "tempfile",
  "thiserror 2.0.21",
  "ureq",
+ "windows",
+ "windows-future",
  "zeroize",
  "zxcvbn",
 ]
