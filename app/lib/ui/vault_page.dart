@@ -824,30 +824,36 @@ class _VaultPageState extends State<VaultPage> {
     );
   }
 
-  /// Turns fingerprint/face unlock for this vault on this device on or off.
+  /// Turns fingerprint/face unlock (or Windows Hello) for this vault on
+  /// this device on or off.
   Future<void> _biometricSettings() async {
     final app = AppScope.read(context);
     final device = app.deviceId;
+    final kind = app.biometrics.kind;
+    final hello = kind == BiometricKind.windowsHello;
     final status = await app.biometrics.status();
     if (!mounted) return;
     if (device == null || status == BiometricStatus.unavailable) {
       await confirm(
         context,
-        title: 'Fingerprint unlock',
-        message:
-            'This device has no strong fingerprint or face sensor that '
-            'Atropos can use. On Android it needs a class 3 (strong) '
-            'biometric. Windows Hello and Touch ID come in a later version.',
+        title: kind.name,
+        message: hello
+            ? 'Windows Hello is not available on this PC.'
+            : 'This device has no strong fingerprint or face sensor that '
+                  'Atropos can use. On Android it needs a class 3 (strong) '
+                  'biometric. On Windows, Atropos uses Windows Hello.',
       );
       return;
     }
     if (status == BiometricStatus.noneEnrolled) {
       await confirm(
         context,
-        title: 'Fingerprint unlock',
-        message:
-            'Add a fingerprint or face in the system settings first, then '
-            'come back here.',
+        title: kind.name,
+        message: hello
+            ? 'Set up Windows Hello first (Settings > Accounts > Sign-in '
+                  'options: face, fingerprint or a PIN), then come back here.'
+            : 'Add a fingerprint or face in the system settings first, then '
+                  'come back here.',
       );
       return;
     }
@@ -861,7 +867,7 @@ class _VaultPageState extends State<VaultPage> {
     if (on) {
       final off = await confirm(
         context,
-        title: 'Fingerprint unlock is on',
+        title: '${kind.name} is on',
         message:
             'It works until ${_when(expires)}. Every unlock with the password '
             'or recovery phrase on this device extends it by 24 hours.\n\n'
@@ -873,19 +879,27 @@ class _VaultPageState extends State<VaultPage> {
       await guarded(context, () async {
         await _s.removeDevice(deviceId: device);
         await app.biometrics.remove(vaultId);
-      }, success: (_) => 'Fingerprint unlock is off for this vault.');
+      }, success: (_) => '${kind.name} is off for this vault.');
       return;
     }
     final go = await confirm(
       context,
-      title: 'Turn on fingerprint unlock?',
-      message:
-          'Your fingerprint or face then opens this vault on this device. '
-          'The key lives in the phone\'s secure hardware and never leaves it; '
-          'the vault folder only gets a slot that this device can open.\n\n'
-          'For safety the password (or recovery phrase) is needed again '
-          'after 24 hours, and adding a new fingerprint to the phone turns '
-          'this off.',
+      title: 'Turn on ${hello ? 'Windows Hello' : 'fingerprint unlock'}?',
+      message: hello
+          ? 'Windows Hello (face, fingerprint or Hello PIN) then opens this '
+                'vault on this PC. Its key lives in the PC\'s security chip '
+                '(TPM) and never leaves it; the vault only gets a slot that '
+                'this PC can open. Other devices still use the password.\n\n'
+                'For safety the password (or recovery phrase) is needed again '
+                'after 24 hours, and setting up Windows Hello again turns '
+                'this off.'
+          : 'Your fingerprint or face then opens this vault on this device. '
+                'The key lives in the phone\'s secure hardware and never '
+                'leaves it; the vault only gets a slot that this device can '
+                'open.\n\n'
+                'For safety the password (or recovery phrase) is needed again '
+                'after 24 hours, and adding a new fingerprint to the phone '
+                'turns this off.',
       action: 'Turn on',
     );
     if (!go || !mounted) return;
@@ -905,7 +919,7 @@ class _VaultPageState extends State<VaultPage> {
       }
       if (!ok) await _s.removeDevice(deviceId: device);
       return ok;
-    }, success: (ok) => ok ? 'Fingerprint unlock is on.' : 'Cancelled.');
+    }, success: (ok) => ok ? '${kind.name} is on.' : 'Cancelled.');
   }
 
   static String _when(int unix) {
@@ -1114,6 +1128,7 @@ class _VaultPageState extends State<VaultPage> {
                     onPressed: _lock,
                   ),
                   PopupMenuButton<String>(
+                    key: const Key('vault-menu'),
                     onSelected: (v) => switch (v) {
                       'info' => _info(),
                       'password' => _changePassword(),
@@ -1177,9 +1192,11 @@ class _VaultPageState extends State<VaultPage> {
                         value: 'recovery',
                         child: Text('New recovery phrase'),
                       ),
-                      const PopupMenuItem(
+                      PopupMenuItem(
                         value: 'biometric',
-                        child: Text('Fingerprint unlock'),
+                        child: Text(
+                          AppScope.read(context).biometrics.kind.name,
+                        ),
                       ),
                       const PopupMenuItem(
                         value: 'cards',

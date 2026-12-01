@@ -1,6 +1,6 @@
 [package]
 name = "atropos_core"
-version = "0.7.2"
+version = "0.8.0"
 edition = "2021"
 description = "Core encryption, vault and update logic for the Atropos app"
 license = "MIT"
@@ -40,6 +40,11 @@ kamadak-exif = "0.6"
 # PC/SC smartcard readers on desktops (Android reaches cards over NFC instead).
 [target.'cfg(not(target_os = "android"))'.dependencies]
 pcsc = "2"
+
+# Windows Hello (KeyCredentialManager) on Windows.
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = ["Foundation", "Security_Credentials", "Security_Cryptography", "Storage_Streams", "Win32_System_WinRT", "Win32_UI_WindowsAndMessaging", "Win32_Foundation"] }
+windows-future = "0.3"
 
 # Audio on Android needs the app context, handed over once from Kotlin.
 [target.'cfg(target_os = "android")'.dependencies]

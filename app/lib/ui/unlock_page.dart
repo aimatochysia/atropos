@@ -246,7 +246,7 @@ class _UnlockPageState extends State<UnlockPage> {
               key: const Key('unlock-biometric'),
               onPressed: _busy ? null : _unlockWithBiometrics,
               icon: const Icon(Icons.fingerprint),
-              label: const Text('Use fingerprint or face'),
+              label: Text(AppScope.read(context).biometrics.kind.useLabel),
             ),
           ],
           const SizedBox(height: 8),
